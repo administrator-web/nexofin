@@ -1,0 +1,1240 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#121214">
+    <title>NexoFin // Control Financiero Inteligente</title>
+    <link rel="manifest" href="./manifest.json">
+    <link rel="icon" type="image/png"
+        href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAYAAABzenr0AAAACXBIWXMAAAsTAAALEwEAmpwYAAAAWklEQVRIx2NgGGmAIQZ8g6r5DxXPhwunMcI0YwPka8bI0D6qgVEF9K8CHpCpeT6qgVEFjCrgoYshU9FwVAMeXgUMqgIeVgUMmXp6VAMeZgUMmXp6VAMe8AUMAOjL6bK7pLgWAAAAAElFTkSuQmCC">
+    <style>
+        :root {
+            --bg-color: #121214;
+            --surface-color: #1e1e24;
+            --input-bg: #26262b;
+            --border-color: #33333a;
+            --text-main: #f3f4f6;
+            --text-muted: #9ca3af;
+            --primary: #4ade80;
+            --danger: #f87171;
+            --warning: #fbbf24;
+
+            --cat-esenciales: #fb923c;
+            --cat-ahorro: #60a5fa;
+            --cat-personales: #c084fc;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            padding: 8px;
+            line-height: 1.4;
+            -webkit-text-size-adjust: 100%;
+        }
+
+        .container {
+            max-width: 750px;
+            margin: 0 auto;
+            background-color: var(--surface-color);
+            padding: 12px;
+            border-radius: 12px;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.4);
+        }
+
+        @media (min-width: 480px) {
+            body {
+                padding: 20px 15px;
+            }
+
+            .container {
+                padding: 25px;
+            }
+        }
+
+        h1,
+        h2,
+        h3 {
+            font-weight: normal;
+            margin-bottom: 15px;
+            text-align: center;
+        }
+
+        h1 {
+            color: var(--primary);
+            font-size: 22px;
+            letter-spacing: 0.5px;
+        }
+
+        .brand-lockup {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 8px;
+        }
+
+        .brand-mark {
+            width: 56px;
+            height: 56px;
+            display: block;
+            filter: drop-shadow(0 8px 16px rgba(0, 0, 0, 0.35));
+        }
+
+        .cat-header-left {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            min-width: 0;
+        }
+
+        .category-icon {
+            width: 18px;
+            height: 18px;
+            flex: 0 0 18px;
+        }
+
+        .category-icon svg {
+            width: 100%;
+            height: 100%;
+            display: block;
+        }
+
+        h2 {
+            font-size: 16px;
+            margin-top: 25px;
+            border-bottom: 1px solid var(--border-color);
+            padding-bottom: 5px;
+        }
+
+        h3 {
+            font-size: 14px;
+            text-align: left;
+            margin-bottom: 10px;
+            color: var(--text-muted);
+        }
+
+        .config-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
+            gap: 10px;
+            background-color: var(--input-bg);
+            padding: 12px;
+            border-radius: 8px 8px 0 0;
+        }
+
+        .config-grid-bottom {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
+            gap: 10px;
+            margin-bottom: 15px;
+            background-color: var(--input-bg);
+            padding: 0 12px 12px 12px;
+            border-radius: 0 0 8px 8px;
+            border-top: 1px solid var(--border-color);
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+        }
+
+        .form-group label {
+            font-size: 10px;
+            color: var(--text-muted);
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        input,
+        select,
+        button {
+            padding: 10px 8px;
+            border-radius: 6px;
+            border: 1px solid var(--border-color);
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            font-size: 13px;
+            width: 100%;
+            transition: all 0.2s ease;
+        }
+
+        input:focus,
+        select:focus {
+            border-color: var(--primary);
+            outline: none;
+        }
+
+        select {
+            text-overflow: ellipsis;
+            padding-right: 20px;
+        }
+
+        .automation-bar {
+            display: flex;
+            gap: 8px;
+            margin-bottom: 15px;
+        }
+
+        .btn-secondary {
+            background-color: #2d2d3a;
+            color: var(--text-main);
+            border: 1px solid var(--border-color);
+            cursor: pointer;
+            font-size: 11px;
+            padding: 8px 10px;
+        }
+
+        .analytics-wrapper {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 15px;
+            margin-bottom: 15px;
+        }
+
+        @media (min-width: 550px) {
+            .analytics-wrapper {
+                grid-template-columns: 1fr 180px;
+                align-items: center;
+            }
+        }
+
+        .dashboard-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+            gap: 10px;
+        }
+
+        .card {
+            padding: 12px;
+            border-radius: 8px;
+            text-align: center;
+            border: 1px solid var(--border-color);
+        }
+
+        .card-sueldo {
+            background-color: #1b4332;
+            border-color: #2d6a4f;
+        }
+
+        .card-restante {
+            background-color: #2b2d42;
+        }
+
+        .card-title {
+            font-size: 10px;
+            color: var(--text-muted);
+            text-transform: uppercase;
+            margin-bottom: 4px;
+        }
+
+        .card-amount-main {
+            font-size: 18px;
+            font-weight: bold;
+            word-break: break-all;
+        }
+
+        .card-amount-sub {
+            font-size: 11px;
+            color: var(--text-muted);
+            word-break: break-all;
+        }
+
+        .chart-box {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 5px;
+        }
+
+        .donut-chart {
+            width: 130px;
+            height: 130px;
+            border-radius: 50%;
+            background: conic-gradient(#2d2d3a 0% 100%);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            position: relative;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3);
+        }
+
+        .donut-hole {
+            width: 90px;
+            height: 90px;
+            background-color: var(--surface-color);
+            border-radius: 50%;
+            position: absolute;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .donut-label-pct {
+            font-size: 16px;
+            font-weight: bold;
+            color: var(--text-main);
+        }
+
+        .donut-label-txt {
+            font-size: 9px;
+            color: var(--text-muted);
+            text-transform: uppercase;
+        }
+
+        .metodo-info {
+            background-color: #1e293b;
+            padding: 10px;
+            border-radius: 6px;
+            margin-bottom: 15px;
+            font-size: 12px;
+            color: var(--text-main);
+            text-align: center;
+            border-left: 4px solid var(--primary);
+        }
+
+        .form-gasto {
+            background-color: var(--input-bg);
+            padding: 12px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+        }
+
+        .row-inputs {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 8px;
+            margin-bottom: 8px;
+        }
+
+        .row-inputs-triple {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(90px, 1fr));
+            gap: 8px;
+            margin-bottom: 10px;
+        }
+
+        @media (min-width: 500px) {
+            .row-inputs {
+                grid-template-columns: 2fr 1fr;
+            }
+        }
+
+        .btn-add {
+            background-color: var(--primary);
+            color: #000;
+            border: none;
+            cursor: pointer;
+            font-weight: bold;
+            padding: 12px;
+        }
+
+        .cat-section {
+            margin-bottom: 15px;
+            border-radius: 6px;
+            overflow: hidden;
+            border: 1px solid var(--border-color);
+        }
+
+        .cat-header {
+            padding: 10px 12px;
+            font-size: 12px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 10px;
+            font-weight: bold;
+        }
+
+        .bg-esenciales {
+            background-color: var(--cat-esenciales);
+            color: #000;
+        }
+
+        .bg-ahorro {
+            background-color: var(--cat-ahorro);
+            color: #000;
+        }
+
+        .bg-personales {
+            background-color: var(--cat-personales);
+            color: #000;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            background-color: #1a1a1e;
+            font-size: 12px;
+        }
+
+        th,
+        td {
+            padding: 8px 10px;
+            text-align: left;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        th {
+            background-color: #111113;
+            color: var(--text-muted);
+            font-size: 10px;
+            text-transform: uppercase;
+        }
+
+        .text-right {
+            text-align: right;
+        }
+
+        .btn-del {
+            background-color: var(--danger);
+            color: #000;
+            border: none;
+            padding: 4px 8px;
+            cursor: pointer;
+            border-radius: 4px;
+            font-size: 10px;
+            font-weight: bold;
+            width: auto;
+        }
+
+        @media (max-width: 580px) {
+
+            table,
+            thead,
+            tbody,
+            th,
+            td,
+            tr {
+                display: block;
+            }
+
+            thead {
+                display: none;
+            }
+
+            tr {
+                border-bottom: 1px solid var(--border-color);
+                padding: 8px 4px;
+                background-color: #151518;
+                margin-bottom: 4px;
+                border-radius: 4px;
+            }
+
+            td {
+                border: none;
+                padding: 3px 8px;
+                text-align: left;
+                display: flex;
+                justify-content: space-between;
+                align-items: center;
+            }
+
+            td:before {
+                content: attr(data-label);
+                font-size: 9px;
+                text-transform: uppercase;
+                color: var(--text-muted);
+                font-weight: normal;
+            }
+
+            .text-right {
+                text-align: left;
+            }
+
+            td:last-child {
+                justify-content: flex-end;
+                padding-top: 6px;
+                border-top: 1px dashed #26262b;
+            }
+        }
+
+        .resumen-mensual-box {
+            background-color: #1e1e28;
+            border: 1px solid #3a3a4a;
+            padding: 12px;
+            border-radius: 8px;
+            margin-top: 12px;
+        }
+
+        .meta-mes-titulo {
+            font-size: 14px;
+            color: var(--primary);
+            margin-bottom: 12px;
+            text-align: center;
+        }
+
+        .metric-row {
+            margin-bottom: 14px;
+        }
+
+        .metric-labels {
+            display: flex;
+            justify-content: space-between;
+            align-items: baseline;
+            gap: 10px;
+            font-size: 12px;
+            margin-bottom: 4px;
+        }
+
+        .metric-name {
+            color: var(--text-main);
+            font-size: 12px;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        .metric-values {
+            color: var(--primary);
+            font-weight: bold;
+            font-size: 11px;
+            text-align: right;
+            white-space: nowrap;
+        }
+
+        .progress-bar-bg {
+            background-color: #2d2d3a;
+            height: 10px;
+            border-radius: 50px;
+            overflow: hidden;
+        }
+
+        .progress-bar-fill {
+            height: 100%;
+            width: 0%;
+            transition: width 0.5s ease;
+        }
+
+        .backup-panel {
+            margin-top: 25px;
+            background-color: #16161a;
+            border: 1px dashed var(--border-color);
+            padding: 12px;
+            border-radius: 8px;
+        }
+
+        .backup-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
+            gap: 8px;
+            margin-top: 8px;
+        }
+
+        .file-input-wrapper {
+            position: relative;
+            overflow: hidden;
+            display: inline-block;
+            width: 100%;
+        }
+
+        .file-input-wrapper input[type=file] {
+            font-size: 100px;
+            position: absolute;
+            left: 0;
+            top: 0;
+            opacity: 0;
+            cursor: pointer;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="container">
+        <div class="brand-lockup">
+            <svg class="brand-mark" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                <rect x="6" y="6" width="52" height="52" rx="18" fill="#1E1E24" stroke="#4ADE80" stroke-width="2" />
+                <path d="M18 40L28 30L36 36L46 22" stroke="#4ADE80" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" />
+                <path d="M42 22H46V26" stroke="#4ADE80" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" />
+                <circle cx="22" cy="45" r="3" fill="#60A5FA" />
+                <circle cx="32" cy="39" r="3" fill="#FBBF24" />
+                <circle cx="44" cy="22" r="3" fill="#C084FC" />
+            </svg>
+            <h1>NexoFin // Control Financiero</h1>
+        </div>
+
+        <div class="config-grid">
+            <div class="form-group">
+                <label>Forma de Ahorro / Pago</label>
+                <select id="perfilUsuario">
+                    <option value="quincenal">Quincenal</option>
+                    <option value="mensual" selected>Mensual</option>
+                </select>
+            </div>
+            <div class="form-group">
+                <label>Año</label>
+                <select id="añoActivo">
+                </select>
+            </div>
+            <div class="form-group">
+                <label>Período Activo</label>
+                <select id="periodoActivo">
+                </select>
+            </div>
+        </div>
+        <div class="config-grid-bottom">
+            <div class="form-group">
+                <label id="labelTipoSueldo">Sueldo Asignado ($)</label>
+                <input type="number" id="sueldoBase" value="450.34" step="0.01">
+            </div>
+            <div class="form-group">
+                <label>Tasa de Cambio</label>
+                <input type="number" id="tasaCambio" value="36.42" step="0.01">
+            </div>
+        </div>
+
+        <div class="automation-bar">
+            <button class="btn-secondary" id="btnSalvarFijos">💾 Guardar Lista como Fijos</button>
+            <button class="btn-secondary" id="btnCargarFijos">📋 Cargar mis Gastos Fijos</button>
+        </div>
+
+        <h3 id="tituloQuincenaActual">Cargando período...</h3>
+        <div class="analytics-wrapper">
+            <div class="dashboard-grid">
+                <div class="card card-sueldo">
+                    <div class="card-title" id="titleCardIngreso">Ingreso Disponible</div>
+                    <div class="card-amount-main" id="viewSueldoUSD">$ 0.00</div>
+                    <div class="card-amount-sub" id="viewSueldoNIO">C$ 0.00</div>
+                </div>
+                <div class="card card-restante" id="cardRestante">
+                    <div class="card-title" id="titleCardRestante">Fondo Disponible Actual</div>
+                    <div class="card-amount-main" id="viewRestoUSD">$ 0.00</div>
+                    <div class="card-amount-sub" id="viewRestoNIO">C$ 0.00</div>
+                </div>
+            </div>
+
+            <div class="chart-box">
+                <div class="donut-chart" id="graficoDona">
+                    <div class="donut-hole">
+                        <span class="donut-label-pct" id="donutPct">0%</span>
+                        <span class="donut-label-txt">Gastado</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="metodo-info" id="distribucionInfo">
+            Calculando distribución sugerida...
+        </div>
+
+        <div class="form-gasto">
+            <h3 id="formAsignacionTitulo">Añadir Movimiento</h3>
+            <div class="row-inputs">
+                <input type="text" id="gastoDesc" placeholder="Descripción (Ej: Servicios, Internet)"
+                    autocomplete="off">
+                <input type="date" id="gastoFecha">
+            </div>
+            <div class="row-inputs-triple">
+                <input type="number" id="gastoMonto" placeholder="Monto" step="0.01">
+                <select id="gastoMoneda">
+                    <option value="NIO">C$ Córdobas</option>
+                    <option value="USD" selected>USD $</option>
+                </select>
+                <select id="gastoCat">
+                    <option value="esenciales">Esenciales</option>
+                    <option value="ahorro">Ahorro</option>
+                    <option value="personales">Personales</option>
+                </select>
+            </div>
+            <button class="btn-add" id="btnAgregar">Registrar Movimiento</button>
+        </div>
+
+        <h2 id="tituloDesgloseSeccion">Desglose del Período Activo</h2>
+
+        <div class="cat-section">
+            <div class="cat-header bg-esenciales">
+                <span class="cat-header-left">
+                    <span class="category-icon" aria-hidden="true">
+                        <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M4 10.5L12 4L20 10.5V20H4V10.5Z" stroke="currentColor" stroke-width="2" stroke-linejoin="round" />
+                            <path d="M9 20V13H15V20" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+                        </svg>
+                    </span>
+                    <span>Gastos Esenciales</span>
+                </span>
+                <span id="totEsenciales">Total: $0.00</span>
+            </div>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Fecha</th>
+                        <th>Concepto</th>
+                        <th>Original</th>
+                        <th class="text-right">Equivalencia</th>
+                        <th>Acción</th>
+                    </tr>
+                </thead>
+                <tbody id="tabla-esenciales"></tbody>
+            </table>
+        </div>
+
+        <div class="cat-section">
+            <div class="cat-header bg-ahorro">
+                <span class="cat-header-left">
+                    <span class="category-icon" aria-hidden="true">
+                        <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M6 10.5C6 7.46 8.46 5 11.5 5H13C15.76 5 18 7.24 18 10V16C18 18.21 16.21 20 14 20H10C7.24 20 5 17.76 5 15V12" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+                            <path d="M8 10.5C8 9.12 9.12 8 10.5 8H13C14.1 8 15 8.9 15 10V13" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
+                            <path d="M9 15H12" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
+                        </svg>
+                    </span>
+                    <span id="labelHeaderAhorro">Ahorro Protegido</span>
+                </span>
+                <span id="totAhorro">Total: $0.00</span>
+            </div>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Fecha</th>
+                        <th>Concepto</th>
+                        <th>Original</th>
+                        <th class="text-right">Equivalencia</th>
+                        <th>Acción</th>
+                    </tr>
+                </thead>
+                <tbody id="tabla-ahorro"></tbody>
+            </table>
+        </div>
+
+        <div class="cat-section">
+            <div class="cat-header bg-personales">
+                <span class="cat-header-left">
+                    <span class="category-icon" aria-hidden="true">
+                        <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M12 12C14.21 12 16 10.21 16 8C16 5.79 14.21 4 12 4C9.79 4 8 5.79 8 8C8 10.21 9.79 12 12 12Z" stroke="currentColor" stroke-width="2" />
+                            <path d="M5 20C5.9 16.97 8.69 15 12 15C15.31 15 18.1 16.97 19 20" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
+                            <path d="M13 6.2C13.99 6.52 14.75 7.46 14.95 8.54" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
+                        </svg>
+                    </span>
+                    <span>Gastos Personales</span>
+                </span>
+                <span id="totPersonales">Total: $0.00</span>
+            </div>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Fecha</th>
+                        <th>Concepto</th>
+                        <th>Original</th>
+                        <th class="text-right">Equivalencia</th>
+                        <th>Acción</th>
+                    </tr>
+                </thead>
+                <tbody id="tabla-personales"></tbody>
+            </table>
+        </div>
+
+        <h2 id="tituloSeccionConsolidada">Cierre Financiero</h2>
+        <div class="resumen-mensual-box">
+            <div class="meta-mes-titulo" id="tituloMesConsolidado">Resumen Mensual</div>
+
+            <div class="metric-row">
+                <div class="metric-labels">
+                    <span class="metric-name" id="labelBarEsen">Esenciales Consolidados</span>
+                    <span class="metric-values" id="labelMensualEsen">$0.00 / C$ 0.00</span>
+                </div>
+                <div class="progress-bar-bg">
+                    <div class="progress-bar-fill" id="barMensualEsen"></div>
+                </div>
+            </div>
+
+            <div class="metric-row">
+                <div class="metric-labels">
+                    <span class="metric-name" id="labelBarAhor">Ahorro Total Acumulado</span>
+                    <span class="metric-values" id="labelMensualAhor">$0.00 / C$ 0.00</span>
+                </div>
+                <div class="progress-bar-bg">
+                    <div class="progress-bar-fill" id="barMensualAhor"></div>
+                </div>
+            </div>
+
+            <div class="metric-row">
+                <div class="metric-labels">
+                    <span class="metric-name" id="labelBarPers">Gastos Personales / Gustos</span>
+                    <span class="metric-values" id="labelMensualPers">$0.00 / C$ 0.00</span>
+                </div>
+                <div class="progress-bar-bg">
+                    <div class="progress-bar-fill" id="barMensualPers"></div>
+                </div>
+            </div>
+        </div>
+
+        <div class="backup-panel">
+            <h3 style="text-align: center; font-size:13px; color: var(--text-main);">🛡️ Centro de Respaldo y
+                Continuidad</h3>
+            <div class="backup-grid">
+                <button class="btn-secondary" id="btnExportarContenedor"
+                    style="background-color: #1b2e3c; border-color: #2b4e6c;">📥 Exportar Copia (.json)</button>
+                <div class="file-input-wrapper">
+                    <button class="btn-secondary" style="background-color: #2d1f2d; border-color: #5c375c;">📤 Importar
+                        Copia (.json)</button>
+                    <input type="file" id="btnImportarJSON" accept=".json">
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const mesesNombres = ["Enero", "Febrero", "Marzo", "Abril", "Mayo", "Junio", "Julio", "Agosto", "Septiembre", "Octubre", "Noviembre", "Diciembre"];
+
+        const selectPerfil = document.getElementById('perfilUsuario');
+        const selectAño = document.getElementById('añoActivo');
+        const selectPeriodo = document.getElementById('periodoActivo');
+        const inputSueldo = document.getElementById('sueldoBase');
+        const inputTasa = document.getElementById('tasaCambio');
+        const btnAgregar = document.getElementById('btnAgregar');
+        const btnSalvarFijos = document.getElementById('btnSalvarFijos');
+        const btnCargarFijos = document.getElementById('btnCargarFijos');
+        const btnExportarContenedor = document.getElementById('btnExportarContenedor');
+        const btnImportarJSON = document.getElementById('btnImportarJSON');
+
+        let baseDatosGastos = JSON.parse(localStorage.getItem('db_gastos_periodos')) || {};
+        let configuracionSueldos = JSON.parse(localStorage.getItem('db_sueldos_periodos')) || {};
+        document.getElementById('gastoFecha').valueAsDate = new Date();
+
+        function inicializarAños() {
+            const añoActual = new Date().getFullYear();
+            let htmlAños = '';
+            for (let a = añoActual - 2; a <= añoActual + 4; a++) {
+                htmlAños += `<option value="${a}">${a}</option>`;
+            }
+            selectAño.innerHTML = htmlAños;
+            selectAño.value = añoActual;
+        }
+
+        function renderizarOpcionesPeriodos() {
+            const año = selectAño.value;
+            const perfil = selectPerfil.value;
+            const copiaValorPrevio = selectPeriodo.value;
+
+            let htmlOptions = '';
+
+            if (perfil === 'mensual') {
+                mesesNombres.forEach((nombreMes, index) => {
+                    const numMes = String(index + 1).padStart(2, '0');
+                    htmlOptions += `<option value="${año}-${numMes}">${año} ${nombreMes}</option>`;
+                });
+            } else {
+                mesesNombres.forEach((nombreMes, index) => {
+                    const numMes = String(index + 1).padStart(2, '0');
+                    htmlOptions += `<option value="${año}-${numMes}-1">${año} ${nombreMes} - 1ra Quincena</option>`;
+                    htmlOptions += `<option value="${año}-${numMes}-2">${año} ${nombreMes} - 2da Quincena</option>`;
+                });
+            }
+
+            selectPeriodo.innerHTML = htmlOptions;
+
+            if (copiaValorPrevio && selectPeriodo.querySelector(`option[value="${copiaValorPrevio}"]`)) {
+                selectPeriodo.value = copiaValorPrevio;
+            } else {
+                const mesActual = new Date().getMonth();
+                const numMesStr = String(mesActual + 1).padStart(2, '0');
+                if (perfil === 'mensual') {
+                    selectPeriodo.value = `${año}-${numMesStr}`;
+                } else {
+                    const quincenaDestino = new Date().getDate() <= 15 ? 1 : 2;
+                    selectPeriodo.value = `${año}-${numMesStr}-${quincenaDestino}`;
+                }
+            }
+        }
+
+        function sincronizarSueldoInput() {
+            const periodoActual = selectPeriodo.value;
+            if (configuracionSueldos && configuracionSueldos[periodoActual] !== undefined) {
+                inputSueldo.value = configuracionSueldos[periodoActual];
+            } else {
+                inputSueldo.value = (selectPerfil.value === 'mensual') ? "450.34" : "225.17";
+            }
+        }
+
+        function procesarSistemaFinanciero() {
+            const periodoActual = selectPeriodo.value;
+            const tasa = parseFloat(inputTasa.value) || 36.42;
+            const tipoPerfil = selectPerfil.value;
+
+            localStorage.setItem('db_perfil_tipo', tipoPerfil);
+            localStorage.setItem('db_tasa_global', tasa);
+
+            const partes = periodoActual.split('-');
+            const año = partes[0];
+            const mes = partes[1];
+            const indexMes = parseInt(mes, 10) - 1;
+
+            if (tipoPerfil === 'mensual') {
+                document.getElementById('labelTipoSueldo').innerText = "Sueldo Mensual ($)";
+                document.getElementById('titleCardIngreso').innerText = "Ingreso Neto Mensual";
+                document.getElementById('titleCardRestante').innerText = "Fondo Disponible del Mes";
+                document.getElementById('formAsignacionTitulo').innerText = "Añadir Movimiento al Mes";
+                document.getElementById('tituloDesgloseSeccion').innerText = `Desglose de ${mesesNombres[indexMes]} ${año}`;
+                document.getElementById('labelHeaderAhorro').innerText = "Ahorros Realizados";
+                document.getElementById('tituloSeccionConsolidada').innerText = "Cierre Financiero del Mes";
+                document.getElementById('labelBarEsen').innerText = "Gastos Esenciales del Mes";
+                document.getElementById('labelBarAhor').innerText = "Ahorro Total Guardado";
+                document.getElementById('labelBarPers').innerText = "Gastos Personales del Mes";
+            } else {
+                document.getElementById('labelTipoSueldo').innerText = "Sueldo Quincenal ($)";
+                document.getElementById('titleCardIngreso').innerText = "Ingreso de la Quincena";
+                document.getElementById('titleCardRestante').innerText = "Disponible en la Quincena";
+                document.getElementById('formAsignacionTitulo').innerText = "Añadir Movimiento a la Quincena";
+                document.getElementById('tituloDesgloseSeccion').innerText = "Desglose de la Quincena Activa";
+                document.getElementById('labelHeaderAhorro').innerText = "Ahorro Protegido";
+                document.getElementById('tituloSeccionConsolidada').innerText = "Cierre y Métricas Mensuales Consolidadas";
+                document.getElementById('labelBarEsen').innerText = "Esenciales Consolidados (1ra + 2da)";
+                document.getElementById('labelBarAhor').innerText = "Ahorro Total Acumulado en el Mes";
+                document.getElementById('labelBarPers').innerText = "Gastos Personales Consolidados";
+            }
+
+            const sueldoDigitado = parseFloat(inputSueldo.value) || 0;
+            configuracionSueldos[periodoActual] = sueldoDigitado;
+            localStorage.setItem('db_sueldos_periodos', JSON.stringify(configuracionSueldos));
+
+            let ingresoDisponiblePeriodo = sueldoDigitado;
+
+            const sugeridoEsen = ingresoDisponiblePeriodo * 0.50;
+            const sugeridoAhor = ingresoDisponiblePeriodo * 0.30;
+            const sugeridoPers = ingresoDisponiblePeriodo * 0.20;
+            document.getElementById('distribucionInfo').innerHTML =
+                `Sugerido 50/30/20 -> Esenciales: <strong>$${sugeridoEsen.toFixed(2)}</strong> | Ahorro: <strong>$${sugeridoAhor.toFixed(2)}</strong> | Personales: <strong>$${sugeridoPers.toFixed(2)}</strong>`;
+
+            const textoPeriodo = selectPeriodo.options[selectPeriodo.selectedIndex] ? selectPeriodo.options[selectPeriodo.selectedIndex].text : "Cargando...";
+            document.getElementById('tituloQuincenaActual').innerText = `Visualizando: ${textoPeriodo}`;
+
+            document.getElementById('viewSueldoUSD').innerText = `$ ${ingresoDisponiblePeriodo.toFixed(2)}`;
+            document.getElementById('viewSueldoNIO').innerText = `C$ ${(ingresoDisponiblePeriodo * tasa).toLocaleString('es-NI', { minimumFractionDigits: 2 })}`;
+
+            document.getElementById('tabla-esenciales').innerHTML = '';
+            document.getElementById('tabla-ahorro').innerHTML = '';
+            document.getElementById('tabla-personales').innerHTML = '';
+
+            let listaGastos = baseDatosGastos[periodoActual] || [];
+            let tEsen = 0, tAhor = 0, tPers = 0;
+            let totalGastado = 0;
+
+            listaGastos.forEach((g, index) => {
+                let mUSD = g.moneda === 'USD' ? g.monto : g.monto / tasa;
+                let mNIO = g.moneda === 'NIO' ? g.monto : g.monto * tasa;
+
+                totalGastado += mUSD;
+                if (g.cat === 'esenciales') tEsen += mUSD;
+                if (g.cat === 'ahorro') tAhor += mUSD;
+                if (g.cat === 'personales') tPers += mUSD;
+
+                const tr = document.createElement('tr');
+                const fFormated = g.fecha ? g.fecha.split('-').reverse().join('/') : '-';
+
+                tr.innerHTML = `
+                    <td data-label="Fecha">${fFormated}</td>
+                    <td data-label="Concepto">${g.desc}</td>
+                    <td data-label="Original">${g.moneda === 'USD' ? '$' : 'C$'} ${g.monto.toFixed(2)}</td>
+                    <td data-label="Equivalencia" class="text-right">
+                        <span style="color:#4ade80; font-weight:bold;">$ ${mUSD.toFixed(2)}</span><br>
+                        <span style="color:#9ca3af; font-size:11px;">C$ ${mNIO.toFixed(2)}</span>
+                    </td>
+                    <td data-label="Acción"><button class="btn-del" onclick="removerGasto(${index})">Eliminar</button></td>
+                `;
+                document.getElementById(`tabla-${g.cat}`).appendChild(tr);
+            });
+
+            document.getElementById('totEsenciales').innerText = `Total: $${tEsen.toFixed(2)} / C$ ${(tEsen * tasa).toFixed(2)}`;
+            document.getElementById('totAhorro').innerText = `Total: $${tAhor.toFixed(2)} / C$ ${(tAhor * tasa).toFixed(2)}`;
+            document.getElementById('totPersonales').innerText = `Total: $${tPers.toFixed(2)} / C$ ${(tPers * tasa).toFixed(2)}`;
+
+            const restoUSD = ingresoDisponiblePeriodo - totalGastado;
+            const restoNIO = restoUSD * tasa;
+            document.getElementById('viewRestoUSD').innerText = `$ ${restoUSD.toFixed(2)}`;
+            document.getElementById('viewRestoNIO').innerText = `C$ ${restoNIO.toLocaleString('es-NI', { minimumFractionDigits: 2 })}`;
+
+            const cardRestante = document.getElementById('cardRestante');
+            if (restoUSD < 0) { cardRestante.style.backgroundColor = '#6b21a8'; }
+            else if (restoUSD < (ingresoDisponiblePeriodo * 0.15)) { cardRestante.style.backgroundColor = '#9a3412'; }
+            else { cardRestante.style.backgroundColor = '#2b2d42'; }
+
+            actualizarGraficoDona(ingresoDisponiblePeriodo, tEsen, tAhor, tPers);
+            ejecutarCierreConsolidado(año, mes, tasa, tipoPerfil);
+        }
+
+        function actualizarGraficoDona(sueldo, esen, ahor, pers) {
+            const totalGastado = esen + ahor + pers;
+            const pctGastado = sueldo > 0 ? (totalGastado / sueldo) * 100 : 0;
+
+            document.getElementById('donutPct').innerText = `${Math.round(pctGastado)}%`;
+
+            if (totalGastado === 0 || sueldo === 0) {
+                document.getElementById('graficoDona').style.background = `conic-gradient(#2d2d3a 0% 100%)`;
+                return;
+            }
+
+            const pEsen = (esen / sueldo) * 100;
+            const pAhor = (ahor / sueldo) * 100;
+            const pPers = (pers / sueldo) * 100;
+            const pResto = sueldo > totalGastado ? ((sueldo - totalGastado) / sueldo) * 100 : 0;
+
+            let finEsen = pEsen;
+            let finAhor = finEsen + pAhor;
+            let finPers = finAhor + pPers;
+            let finResto = finPers + pResto;
+
+            document.getElementById('graficoDona').style.background = `conic-gradient(
+                var(--cat-esenciales) 0% ${finEsen}%,
+                var(--cat-ahorro) ${finEsen}% ${finAhor}%,
+                var(--cat-personales) ${finAhor}% ${finPers}%,
+                #2d2d3a ${finPers}% 100%
+            )`;
+        }
+
+        function ejecutarCierreConsolidado(año, mes, tasa, tipoPerfil) {
+            let sumSueldo = 0, sumEsen = 0, sumAhor = 0, sumPers = 0;
+            const prefijosBuscados = [];
+
+            if (tipoPerfil === 'mensual') {
+                prefijosBuscados.push(`${año}-${mes}`);
+                document.getElementById('tituloMesConsolidado').innerText = `Cierre Absoluto: ${mesesNombres[parseInt(mes, 10) - 1]} ${año}`;
+            } else {
+                prefijosBuscados.push(`${año}-${mes}-1`);
+                prefijosBuscados.push(`${año}-${mes}-2`);
+                document.getElementById('tituloMesConsolidado').innerText = `Métricas Consolidadas (1ra + 2da Quincena) de ${mesesNombres[parseInt(mes, 10) - 1]}`;
+            }
+
+            prefijosBuscados.forEach(clave => {
+                if (configuracionSueldos[clave]) sumSueldo += parseFloat(configuracionSueldos[clave]) || 0;
+                let arrayGastos = baseDatosGastos[clave] || [];
+                arrayGastos.forEach(g => {
+                    let vUSD = g.moneda === 'USD' ? g.monto : g.monto / tasa;
+                    if (g.cat === 'esenciales') sumEsen += vUSD;
+                    if (g.cat === 'ahorro') sumAhor += vUSD;
+                    if (g.cat === 'personales') sumPers += vUSD;
+                });
+            });
+
+            document.getElementById('labelMensualEsen').innerText = `$ ${sumEsen.toFixed(2)} / C$ ${(sumEsen * tasa).toFixed(2)}`;
+            document.getElementById('labelMensualAhor').innerText = `$ ${sumAhor.toFixed(2)} / C$ ${(sumAhor * tasa).toFixed(2)}`;
+            document.getElementById('labelMensualPers').innerText = `$ ${sumPers.toFixed(2)} / C$ ${(sumPers * tasa).toFixed(2)}`;
+
+            let pctE = sumSueldo > 0 ? (sumEsen / sumSueldo) * 100 : 0;
+            let pctA = sumSueldo > 0 ? (sumAhor / sumSueldo) * 100 : 0;
+            let pctP = sumSueldo > 0 ? (sumPers / sumSueldo) * 100 : 0;
+
+            document.getElementById('barMensualEsen').style.width = `${Math.min(pctE, 100)}%`;
+            document.getElementById('barMensualEsen').style.backgroundColor = pctE > 50 ? 'var(--danger)' : 'var(--cat-esenciales)';
+
+            document.getElementById('barMensualAhor').style.width = `${Math.min(pctA, 100)}%`;
+            document.getElementById('barMensualAhor').style.backgroundColor = 'var(--cat-ahorro)';
+
+            document.getElementById('barMensualPers').style.width = `${Math.min(pctP, 100)}%`;
+            document.getElementById('barMensualPers').style.backgroundColor = pctP > 20 ? 'var(--warning)' : 'var(--cat-personales)';
+        }
+
+        btnAgregar.addEventListener('click', () => {
+            const desc = document.getElementById('gastoDesc').value.trim();
+            const fecha = document.getElementById('gastoFecha').value;
+            const monto = parseFloat(document.getElementById('gastoMonto').value) || 0;
+            const moneda = document.getElementById('gastoMoneda').value;
+            const cat = document.getElementById('gastoCat').value;
+            const periodoActual = selectPeriodo.value;
+
+            if (!desc || monto <= 0 || !fecha) {
+                alert("Por favor ingresa una descripción válida, fecha y un monto mayor a cero.");
+                return;
+            }
+
+            if (!baseDatosGastos[periodoActual]) baseDatosGastos[periodoActual] = [];
+            baseDatosGastos[periodoActual].push({ desc, fecha, monto, moneda, cat });
+
+            localStorage.setItem('db_gastos_periodos', JSON.stringify(baseDatosGastos));
+            document.getElementById('gastoDesc').value = '';
+            document.getElementById('gastoMonto').value = '';
+            procesarSistemaFinanciero();
+        });
+
+        window.removerGasto = function (index) {
+            const periodoActual = selectPeriodo.value;
+            if (baseDatosGastos[periodoActual]) {
+                baseDatosGastos[periodoActual].splice(index, 1);
+                localStorage.setItem('db_gastos_periodos', JSON.stringify(baseDatosGastos));
+                procesarSistemaFinanciero();
+            }
+        };
+
+        btnSalvarFijos.addEventListener('click', () => {
+            const periodoActual = selectPeriodo.value;
+            const listaActual = baseDatosGastos[periodoActual] || [];
+            if (listaActual.length === 0) {
+                alert("No hay movimientos registrados en este período para guardar como plantilla.");
+                return;
+            }
+            localStorage.setItem('db_plantilla_fijos', JSON.stringify(listaActual));
+            alert("¡Estructura guardada con éxito como base de Gastos Fijos!");
+        });
+
+        btnCargarFijos.addEventListener('click', () => {
+            const plantilla = JSON.parse(localStorage.getItem('db_plantilla_fijos'));
+            if (!plantilla || plantilla.length === 0) {
+                alert("No tienes ninguna plantilla de gastos fijos guardada.");
+                return;
+            }
+            const periodoActual = selectPeriodo.value;
+            if (!baseDatosGastos[periodoActual]) baseDatosGastos[periodoActual] = [];
+
+            let inyectados = 0;
+            plantilla.forEach(gNuevo => {
+                const esRepetido = baseDatosGastos[periodoActual].some(gLocal =>
+                    gLocal.desc.trim().toLowerCase() === gNuevo.desc.trim().toLowerCase() &&
+                    parseFloat(gLocal.monto) === parseFloat(gNuevo.monto) &&
+                    gLocal.moneda === gNuevo.moneda &&
+                    gLocal.cat === gNuevo.cat
+                );
+                if (!esRepetido) {
+                    const itemClonado = { ...gNuevo, fecha: document.getElementById('gastoFecha').value };
+                    baseDatosGastos[periodoActual].push(itemClonado);
+                    inyectados++;
+                }
+            });
+
+            localStorage.setItem('db_gastos_periodos', JSON.stringify(baseDatosGastos));
+            procesarSistemaFinanciero();
+            alert(`Sincronización completa: Se inyectaron ${inyectados} gastos fijos omitiendo repetidos.`);
+        });
+
+        btnExportarContenedor.addEventListener('click', () => {
+            const backupCompleto = {
+                version: "2.5",
+                perfil: selectPerfil.value,
+                tasa: inputTasa.value,
+                sueldos: configuracionSueldos,
+                gastos: baseDatosGastos,
+                plantillaFijos: JSON.parse(localStorage.getItem('db_plantilla_fijos')) || []
+            };
+
+            const dataStr = "data:text/json;charset=utf-8," + encodeURIComponent(JSON.stringify(backupCompleto));
+            const downloadAnchor = document.createElement('a');
+            downloadAnchor.setAttribute("href", dataStr);
+            downloadAnchor.setAttribute("download", `NexoFin_Backup_${selectPeriodo.value}.json`);
+            document.body.appendChild(downloadAnchor);
+            downloadAnchor.click();
+            downloadAnchor.remove();
+        });
+
+        btnImportarJSON.addEventListener('change', (evento) => {
+            const archivo = evento.target.files[0];
+            if (!archivo) return;
+
+            const lector = new FileReader();
+            lector.onload = function (e) {
+                try {
+                    const datosImportados = JSON.parse(e.target.result);
+
+                    if (!datosImportados.gastos || !datosImportados.sueldos) {
+                        alert("Error: El archivo no tiene el formato válido de NexoFin.");
+                        return;
+                    }
+
+                    baseDatosGastos = baseDatosGastos || {};
+                    configuracionSueldos = configuracionSueldos || {};
+
+                    configuracionSueldos = { ...configuracionSueldos, ...datosImportados.sueldos };
+
+                    Object.keys(datosImportados.gastos).forEach(periodo => {
+                        if (!baseDatosGastos[periodo]) {
+                            baseDatosGastos[periodo] = datosImportados.gastos[periodo];
+                        } else {
+                            const listaLocal = baseDatosGastos[periodo];
+                            const listaNueva = datosImportados.gastos[periodo];
+
+                            listaNueva.forEach(gGasto => {
+                                const estaRepetido = listaLocal.some(gLocal =>
+                                    gLocal.desc.trim().toLowerCase() === gGasto.desc.trim().toLowerCase() &&
+                                    gLocal.fecha === gGasto.fecha &&
+                                    parseFloat(gLocal.monto) === parseFloat(gGasto.monto) &&
+                                    gLocal.moneda === gGasto.moneda &&
+                                    gLocal.cat === gGasto.cat
+                                );
+
+                                if (!estaRepetido) {
+                                    listaLocal.push(gGasto);
+                                }
+                            });
+                        }
+                    });
+
+                    localStorage.setItem('db_gastos_periodos', JSON.stringify(baseDatosGastos));
+                    localStorage.setItem('db_sueldos_periodos', JSON.stringify(configuracionSueldos));
+
+                    if (datosImportados.perfil) {
+                        localStorage.setItem('db_perfil_tipo', datosImportados.perfil);
+                        selectPerfil.value = datosImportados.perfil;
+                    }
+                    if (datosImportados.tasa) {
+                        localStorage.setItem('db_tasa_global', datosImportados.tasa);
+                        inputTasa.value = datosImportados.tasa;
+                    }
+                    if (datosImportados.plantillaFijos) {
+                        localStorage.setItem('db_plantilla_fijos', JSON.stringify(datosImportados.plantillaFijos));
+                    }
+
+                    alert("¡Sincronización Exitosa! Los datos se han fusionado y se omitieron los registros repetidos.");
+
+                    renderizarOpcionesPeriodos();
+                    sincronizarSueldoInput();
+                    procesarSistemaFinanciero();
+
+                } catch (error) {
+                    console.error("Error al procesar el JSON:", error);
+                    alert("El archivo cargado está dañado o no posee una estructura JSON compatible.");
+                }
+            };
+            lector.readAsText(archivo);
+        });
+
+        selectPerfil.addEventListener('change', () => {
+            renderizarOpcionesPeriodos();
+            sincronizarSueldoInput();
+            procesarSistemaFinanciero();
+        });
+
+        selectAño.addEventListener('change', () => {
+            renderizarOpcionesPeriodos();
+            sincronizarSueldoInput();
+            procesarSistemaFinanciero();
+        });
+
+        selectPeriodo.addEventListener('change', () => {
+            sincronizarSueldoInput();
+            procesarSistemaFinanciero();
+        });
+
+        inputSueldo.addEventListener('input', procesarSistemaFinanciero);
+        inputTasa.addEventListener('input', procesarSistemaFinanciero);
+
+        // --- ORDEN CORRECTO DE INICIALIZACIÓN ---
+        inicializarAños(); // <-- Esto resuelve el selector vacío de la imagen
+        inputTasa.value = localStorage.getItem('db_tasa_global') || "36.42";
+        renderizarOpcionesPeriodos();
+        sincronizarSueldoInput();
+        procesarSistemaFinanciero();
+
+        if ('serviceWorker' in navigator) {
+            window.addEventListener('load', () => {
+                navigator.serviceWorker.register('./sw.js')
+                    .then(registration => {
+                        console.log('ServiceWorker registrado con éxito:', registration.scope);
+                    })
+                    .catch(error => {
+                        console.log('Error al registrar ServiceWorker:', error);
+                    });
+            });
+        }
+    </script>
+</body>
+
+</html>
